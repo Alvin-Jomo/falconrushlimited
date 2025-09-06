@@ -1,0 +1,67 @@
+<!-- templates/payment/payment.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Payment for Order #{{ order.order_number }}</h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <h5>Order Summary</h5>
+                        <p><strong>Route:</strong> {{ order.route.origin }} to {{ order.route.destination }}</p>
+                        <p><strong>Weight:</strong> {{ order.package_weight }} kg</p>
+                        <p><strong>Rate:</strong> KES {{ order.route.price_per_kg }}/kg</p>
+                        <p><strong>Total Amount:</strong> KES {{ payment.amount }}</p>
+                    </div>
+                    
+                    <form id="payment-form">
+                        <div id="payment-element">
+                            <!-- Stripe Elements will create form elements here -->
+                        </div>
+                        <button id="submit" class="btn btn-primary w-100 mt-3">
+                            <div class="spinner hidden" id="spinner"></div>
+                            <span id="button-text">Pay now</span>
+                        </button>
+                        <div id="payment-message" class="hidden mt-3"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+    const stripe = Stripe('{{ stripe_publishable_key }}');
+    const options = {
+        clientSecret: '{{ client_secret }}',
+        appearance: {theme: 'stripe'},
+    };
+
+    const elements = stripe.elements(options);
+    const paymentElement = elements.create('payment');
+    paymentElement.mount('#payment-element');
+
+    const form = document.getElementById('payment-form');
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        
+        const {error} = await stripe.confirmPayment({
+            elements,
+            confirmParams: {
+                return_url: 'http://{{ request.get_host }}{% url "payment_success" %}?payment_intent={{ payment.stripe_payment_intent_id }}',
+            },
+        });
+
+        if (error) {
+            const messageElement = document.getElementById('payment-message');
+            messageElement.classList.remove('hidden');
+            messageElement.textContent = error.message;
+        }
+    });
+</script>
+{% endblock %}

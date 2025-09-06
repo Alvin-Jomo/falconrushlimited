@@ -1,0 +1,1927 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ company.name }} - Transport Management System{% endblock %}
+
+{% block extra_css %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+<style>
+    :root {
+        --primary: #0d6efd;
+        --primary-glow: #3d8bfd;
+        --secondary: #00b4d8;
+        --accent: #ff6b6b;
+        --dark: #212529;
+        --light: #f8f9fa;
+        --success: #20c997;
+    }
+    
+    body {
+        overflow-x: hidden;
+    }
+    
+    
+</style>
+{% endblock %}
+
+{% block content %}
+ <!-- Hero Section -->
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <h1 class="hero-title animate__animated animate__fadeInDown">Falcon Rush Limited is a Reliable Courier Service Provider</h1>
+                    <p class="hero-subtitle animate__animated animate__fadeInUp animate__delay-1s">Bridging the gap between businesses and efficient logistics solutions across Kenya</p>
+                    <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 animate__animated animate__fadeInUp animate__delay-2s">
+                        <a href="{% url 'track_form' %}" class="btn btn-primary btn-lg px-4 py-3 btn-glow">
+                            <i class="bi bi-geo-alt me-2"></i>Track Your Order
+                        </a>
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'create_order' %}" class="btn btn-outline-light btn-lg px-4 py-3 btn-glow">
+                            <i class="bi bi-plus-circle me-2"></i>New Shipment
+                        </a>
+                        {% else %}
+                        <a href="{% url 'register' %}" class="btn btn-outline-light btn-lg px-4 py-3 btn-glow">
+                            <i class="bi bi-person-plus me-2"></i>Create Account
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+   <section id="services" class="py-5" style="
+    background: linear-gradient(135deg, #b2c8dd 0%, #e9ecef 100%);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+">
+    <!-- Animated background elements -->
+    <div style="
+        position: absolute;
+        top: 10%;
+        right: -50px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(13, 110, 253, 0.1) 0%, transparent 70%);
+        animation: float 15s infinite ease-in-out;
+    "></div>
+    
+    <div style="
+        position: absolute;
+        bottom: 20%;
+        left: -30px;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 107, 107, 0.1) 0%, transparent 70%);
+        animation: float 12s infinite ease-in-out reverse;
+    "></div>
+    
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title" style="
+                font-size: 2.5rem;
+                font-weight: 700;
+                color: #0d6efd;
+                margin-bottom: 1rem;
+                position: relative;
+                display: inline-block;
+            ">
+                Our Services
+                <span style="
+                    content: '';
+                    position: absolute;
+                    bottom: -10px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 80px;
+                    height: 4px;
+                    background: linear-gradient(90deg, #0d6efd, #00b4d8);
+                    border-radius: 2px;
+                "></span>
+            </h2>
+            <p class="text-muted" style="font-size: 1.1rem;">
+                Comprehensive logistics solutions tailored to your business needs
+            </p>
+        </div>
+        
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-4">
+                <div class="card service-card h-100" style="
+                    border: none;
+                    border-radius: 15px;
+                    overflow: hidden;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+                    background: white;
+                    position: relative;
+                    transition: all 0.4s ease;
+                    transform: translateY(0);
+                " onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0,0,0,0.12)'" 
+                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.08)'">
+                    
+                    <!-- Animated top border -->
+                    <div style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 5px;
+                        background: linear-gradient(90deg, #0d6efd, #00b4d8);
+                        transform: scaleX(0);
+                        transform-origin: left;
+                        transition: transform 0.4s ease;
+                    "></div>
+                    
+                    <!-- Service Image -->
+                    <!-- Service Image -->
+<div style="
+    height: 160px;
+    overflow: hidden;
+    position: relative;
+">
+    {% if service.image %}
+        <img src="{{ service.image.url }}" 
+             alt="{{ service.name }}" 
+             style="
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.5s ease;
+             "
+             onmouseover="this.style.transform='scale(1.05)'"
+             onmouseout="this.style.transform='scale(1)'">
+    {% else %}
+        <!-- Fallback image if none uploaded -->
+        <img src="https://images.unsplash.com/photo{% if forloop.counter == 1 %}?photo=1473496169904-658ba7c44d8a{% elif forloop.counter == 2 %}?photo=1560472355-536de3962603{% else %}?photo-1501700493786-3273df625e92{% endif %}" 
+             alt="{{ service.name }}" 
+             style="
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.5s ease;
+             "
+             onmouseover="this.style.transform='scale(1.05)'"
+             onmouseout="this.style.transform='scale(1)'">
+    {% endif %}
+    <div style="
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.1) 100%);
+    "></div>
+</div>
+                    
+                    <div class="card-body text-center" style="padding: 1.5rem;">
+                        <div class="service-icon" style="
+                            font-size: 2.5rem;
+                            margin-bottom: 1rem;
+                            background: linear-gradient(135deg, #0d6efd, #00b4d8);
+                            -webkit-background-clip: text;
+                            -webkit-text-fill-color: transparent;
+                            display: inline-block;
+                            transition: all 0.3s ease;
+                        ">
+                            <i class="{{ service.icon }}"></i>
+                        </div>
+                        <h5 class="card-title fw-bold" style="
+                            color: #212529;
+                            margin-bottom: 0.8rem;
+                            font-size: 1.2rem;
+                        ">{{ service.name }}</h5>
+                        <p class="card-text text-muted" style="
+                            margin-bottom: 0;
+                            line-height: 1.6;
+                            font-size: 0.95rem;
+                        ">{{ service.description }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <div class="alert alert-info" style="
+                    background: rgba(13, 110, 253, 0.1);
+                    border: none;
+                    border-radius: 10px;
+                    color: #0d6efd;
+                    padding: 1.5rem;
+                ">
+                    <i class="bi bi-info-circle me-2"></i>
+                    No services available at the moment. Please check back later.
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <style>
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        /* Animation for cards when they enter viewport */
+        .service-card {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add intersection observer for animation on scroll
+            const serviceCards = document.querySelectorAll('.service-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Animate each card with a delay
+            serviceCards.forEach((card, index) => {
+                card.style.transitionDelay = `${index * 0.1}s`;
+                observer.observe(card);
+            });
+            
+            // Animate the top border on hover
+            const cards = document.querySelectorAll('.service-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.querySelector('div').style.transform = 'scaleX(1)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.querySelector('div').style.transform = 'scaleX(0)';
+                });
+            });
+        });
+    </script>
+</section>
+<!-- Vehicles Showcase -->
+<section class="vehicles-section py-5" style="
+   background: linear-gradient(135deg, #b2c8dd 0%, #e9ecef 100%);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+">
+    <!-- Animated background elements -->
+    <div style="
+        position: absolute;
+        top: 10%;
+        left: -50px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(13, 110, 253, 0.1) 0%, transparent 70%);
+        animation: float 15s infinite ease-in-out;
+    "></div>
+    
+    <div style="
+        position: absolute;
+        bottom: 20%;
+        right: -30px;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 107, 107, 0.1) 0%, transparent 70%);
+        animation: float 12s infinite ease-in-out reverse;
+    "></div>
+    
+    <div class="container">
+        <h2 class="section-title text-center" style="
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0d6efd;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        ">
+            Our Fleet
+            <span style="
+                content: '';
+                position: absolute;
+                bottom: -10px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 80px;
+                height: 4px;
+                background: linear-gradient(90deg, #0d6efd, #00b4d8);
+                border-radius: 2px;
+            "></span>
+        </h2>
+        <p class="text-center text-muted mb-5" style="font-size: 1.1rem;">
+            Modern vehicles for all your delivery needs
+        </p>
+        
+        <div class="row g-4">
+            <!-- Delivery Truck -->
+            <div class="col-md-3">
+                <div class="vehicle-card" style="
+                    background: white;
+                    border-radius: 15px;
+                    overflow: hidden;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+                    transition: all 0.4s ease;
+                    height: 100%;
+                    transform: translateY(0);
+                " onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0,0,0,0.12)'" 
+                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.08)'">
+                    
+                    <!-- Animated top border -->
+                    <div style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 5px;
+                        background: linear-gradient(90deg, #0d6efd, #00b4d8);
+                        transform: scaleX(0);
+                        transform-origin: left;
+                        transition: transform 0.4s ease;
+                        z-index: 2;
+                    "></div>
+                    
+                    <img src="{% static 'images/vehicles/lo.jpg' %}" 
+                         alt="Delivery Truck" class="w-100" style="
+                         height: 220px;
+                         object-fit: cover;
+                         transition: transform 0.5s ease;
+                    " onmouseover="this.style.transform='scale(1.05)'" 
+                    onmouseout="this.style.transform='scale(1)'">
+                    
+                    <div class="p-4">
+                        <h4 class="card-title" style="
+                            color: #212529;
+                            margin-bottom: 0.8rem;
+                            font-size: 1.3rem;
+                            font-weight: 700;
+                        ">Delivery trucks</h4>
+                        <p class="text-muted" style="
+                            margin-bottom: 0;
+                            line-height: 1.6;
+                        ">Heavy-duty trucks for large shipments and long-distance transport.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Van -->
+            <div class="col-md-3">
+                <div class="vehicle-card" style="
+                    background: white;
+                    border-radius: 15px;
+                    overflow: hidden;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+                    transition: all 0.4s ease;
+                    height: 100%;
+                    transform: translateY(0);
+                " onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0,0,0,0.12)'" 
+                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.08)'">
+                    
+                    <!-- Animated top border -->
+                    <div style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 5px;
+                        background: linear-gradient(90deg, #0d6efd, #00b4d8);
+                        transform: scaleX(0);
+                        transform-origin: left;
+                        transition: transform 0.4s ease;
+                        z-index: 2;
+                    "></div>
+                    
+                    <img src="{% static 'images/vehicles/van.jpg' %}" 
+                         alt="Delivery Van" class="w-100" style="
+                         height: 220px;
+                         object-fit: cover;
+                         transition: transform 0.5s ease;
+                    " onmouseover="this.style.transform='scale(1.05)'" 
+                    onmouseout="this.style.transform='scale(1)'">
+                    
+                    <div class="p-4">
+                        <h4 class="card-title" style="
+                            color: #212529;
+                            margin-bottom: 0.8rem;
+                            font-size: 1.3rem;
+                            font-weight: 700;
+                        ">Delivery Vans</h4>
+                        <p class="text-muted" style="
+                            margin-bottom: 0;
+                            line-height: 1.6;
+                        ">Medium-sized vans perfect for urban deliveries with capacity up to 2 tons.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Motorcycle -->
+            <div class="col-md-3">
+                <div class="vehicle-card" style="
+                    background: white;
+                    border-radius: 15px;
+                    overflow: hidden;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+                    transition: all 0.4s ease;
+                    height: 100%;
+                    transform: translateY(0);
+                " onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0,0,0,0.12)'" 
+                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.08)'">
+                    
+                    <!-- Animated top border -->
+                    <div style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 5px;
+                        background: linear-gradient(90deg, #0d6efd, #00b4d8);
+                        transform: scaleX(0);
+                        transform-origin: left;
+                        transition: transform 0.4s ease;
+                        z-index: 2;
+                    "></div>
+                    
+                    <img src="{% static 'images/vehicles/motorcycle.jpg' %}" 
+                         alt="Motorcycle" class="w-100" style="
+                         height: 220px;
+                         object-fit: cover;
+                         transition: transform 0.5s ease;
+                    " onmouseover="this.style.transform='scale(1.05)'" 
+                    onmouseout="this.style.transform='scale(1)'">
+                    
+                    <div class="p-4">
+                        <h4 class="card-title" style="
+                            color: #212529;
+                            margin-bottom: 0.8rem;
+                            font-size: 1.3rem;
+                            font-weight: 700;
+                        ">Motorcycle Couriers</h4>
+                        <p class="text-muted" style="
+                            margin-bottom: 0;
+                            line-height: 1.6;
+                        ">Fast and agile for quick deliveries in congested urban areas.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bus -->
+            <div class="col-md-3">
+                <div class="vehicle-card" style="
+                    background: white;
+                    border-radius: 15px;
+                    overflow: hidden;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+                    transition: all 0.4s ease;
+                    height: 100%;
+                    transform: translateY(0);
+                " onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0,0,0,0.12)'" 
+                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.08)'">
+                    
+                    <!-- Animated top border -->
+                    <div style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 5px;
+                        background: linear-gradient(90deg, #0d6efd, #00b4d8);
+                        transform: scaleX(0);
+                        transform-origin: left;
+                        transition: transform 0.4s ease;
+                        z-index: 2;
+                    "></div>
+                    
+                    <img src="{% static 'images/vehicles/delivery_truck.png' %}" 
+                         alt="Bus" class="w-100" style="
+                         height: 220px;
+                         object-fit: cover;
+                         transition: transform 0.5s ease;
+                    " onmouseover="this.style.transform='scale(1.05)'" 
+                    onmouseout="this.style.transform='scale(1)'">
+                    
+                    <div class="p-4">
+                        <h4 class="card-title" style="
+                            color: #212529;
+                            margin-bottom: 0.8rem;
+                            font-size: 1.3rem;
+                            font-weight: 700;
+                        ">Affordable Lorries</h4>
+                        <p class="text-muted" style="
+                            margin-bottom: 0;
+                            line-height: 1.6;
+                        ">Affordable and reliable lorries for cargo transportation services across the country.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        
+        /* Animation for cards when they enter viewport */
+        .vehicle-card {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add intersection observer for animation on scroll
+            const vehicleCards = document.querySelectorAll('.vehicle-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Animate each card with a delay
+            vehicleCards.forEach((card, index) => {
+                card.style.transitionDelay = `${index * 0.1}s`;
+                observer.observe(card);
+            });
+            
+            // Animate the top border on hover
+            const cards = document.querySelectorAll('.vehicle-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.querySelector('div').style.transform = 'scaleX(1)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.querySelector('div').style.transform = 'scaleX(0)';
+                });
+            });
+        });
+    </script>
+</section>
+    <!-- Routes Section -->
+{% load static %}
+
+<section id="routes" class="py-5" style="
+    background: linear-gradient(135deg, #b2c8dd 0%, #e9ecef 100%);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+">
+    <!-- Animated background elements -->
+    <div style="
+        position: absolute;
+        top: 10%;
+        right: -50px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(13, 110, 253, 0.1) 0%, transparent 70%);
+        animation: float 15s infinite ease-in-out;
+    "></div>
+    
+    <div style="
+        position: absolute;
+        bottom: 20%;
+        left: -30px;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 107, 107, 0.1) 0%, transparent 70%);
+        animation: float 12s infinite ease-in-out reverse;
+    "></div>
+    
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title" style="
+                font-size: 2.5rem;
+                font-weight: 700;
+                color: #0d6efd;
+                margin-bottom: 1rem;
+                position: relative;
+                display: inline-block;
+            ">
+                Our Routes
+                <span style="
+                    content: '';
+                    position: absolute;
+                    bottom: -10px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 80px;
+                    height: 4px;
+                    background: linear-gradient(90deg, #0d6efd, #00b4d8);
+                    border-radius: 2px;
+                "></span>
+            </h2>
+            <p class="text-muted" style="font-size: 1.1rem;">
+                Extensive network coverage across major Kenyan cities and towns
+            </p>
+        </div>
+        
+        <!-- Route Tabs -->
+        <div class="row mb-4">
+            
+            <div class="col-12">
+                <ul class="nav nav-pills justify-content-center" id="routeTabs" role="tablist" style="
+                    background: rgba(32, 26, 26, 0.8);
+                    border-radius: 50px;
+                    padding: 0.5rem;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+                ">
+                <h2 align="center" style="color: whitesmoke;">Select A Region To See Available Routes:</h2>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="western-tab" data-bs-toggle="pill" data-bs-target="#western" type="button" role="tab" aria-controls="western" aria-selected="true" style="
+                            border-radius: 50px;
+                            padding: 0.5rem 1.5rem;
+                            font-weight: 600;
+                            color: #4c4957;
+                            transition: all 0.3s ease;
+                        ">Western Region</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="coastal-tab" data-bs-toggle="pill" data-bs-target="#coastal" type="button" role="tab" aria-controls="coastal" aria-selected="false" style="
+                            border-radius: 50px;
+                            padding: 0.5rem 1.5rem;
+                            font-weight: 600;
+                            color: #495057;
+                            transition: all 0.3s ease;
+                        ">Coastal Region</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="routeTabsContent">
+            <!-- Western Region Tab -->
+            <div class="tab-pane fade show active" id="western" role="tabpanel" aria-labelledby="western-tab">
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="card h-100 border-0" style="
+                            border-radius: 15px;
+                            overflow: hidden;
+                            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+                            transition: all 0.4s ease;
+                            transform: translateY(0);
+                        " onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 15px 35px rgba(0, 0, 0, 0.15)'" 
+                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 25px rgba(0, 0, 0, 0.1)'">
+                            
+                            <div class="card-header text-white" style="
+                                background: linear-gradient(135deg, #0d6efd 0%, #3d8bfd 100%);
+                                border: none;
+                                padding: 1rem 1.5rem;
+                            ">
+                                <h5 class="mb-0" style="font-weight: 600;">
+                                    <i class="bi bi-map me-2"></i>Western Region Routes
+                                </h5>
+                            </div>
+                            
+                            <div class="card-body" style="padding: 1.5rem;">
+                                <div class="table-responsive">
+                                    <table class="table table-hover" style="margin-bottom: 0;">
+                                        <thead class="table-light" style="
+                                            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+                                        ">
+                                            <tr>
+                                                <th style="
+                                                    border-top: none;
+                                                    font-weight: 600;
+                                                    color: #495057;
+                                                    padding: 1rem 0.75rem;
+                                                ">Route</th>
+                                               
+                                                <th style="
+                                                    border-top: none;
+                                                    font-weight: 600;
+                                                    color: #495057;
+                                                    padding: 1rem 0.75rem;
+                                                ">Est. Time</th>
+                                                
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for route in western_routes %}
+                                            <tr style="transition: all 0.3s ease;" 
+                                                onmouseover="this.style.backgroundColor='rgba(13, 110, 253, 0.05)'" 
+                                                onmouseout="this.style.backgroundColor='transparent'">
+                                                <td style="
+                                                    padding: 1rem 0.75rem;
+                                                    font-weight: 600;
+                                                    color: #212529;
+                                                "><strong>{{ route.origin }} to {{ route.destination }}</strong></td>
+                                                 <td style="padding: 1rem 0.75rem;">{{ route.estimated_time }}</td>
+                                                
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="4" class="text-center text-muted py-4" style="
+                                                    padding: 2rem;
+                                                    font-style: italic;
+                                                ">
+                                                    <i class="bi bi-info-circle me-2"></i>
+                                                    No western route information available
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6">
+                        <div class="card h-100 border-0" style="
+                            border-radius: 15px;
+                            overflow: hidden;
+                            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+                            transition: all 0.4s ease;
+                            transform: translateY(0);
+                        " onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 15px 35px rgba(0, 0, 0, 0.15)'" 
+                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 25px rgba(0, 0, 0, 0.1)'">
+                            
+                            <div class="card-header text-white" style="
+                                background: linear-gradient(135deg, #0d6efd 0%, #3d8bfd 100%);
+                                border: none;
+                                padding: 1rem 1.5rem;
+                            ">
+                                <h5 class="mb-0" style="font-weight: 600;">
+                                    <i class="bi bi-geo-alt me-2"></i>Western Region Map
+                                </h5>
+                            </div>
+                            
+                            <div class="card-body p-0">
+                                <div class="route-map d-flex align-items-center justify-content-center" style="
+                                    height: 400px;
+                                    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+                                    position: relative;
+                                    overflow: hidden;
+                                ">
+                                    <div class="text-center p-4" style="
+                                        animation: float 5s infinite ease-in-out;
+                                    ">
+                                        <i class="bi bi-map" style="
+                                            font-size: 3.5rem;
+                                            color: #0d6efd;
+                                            margin-bottom: 1rem;
+                                            display: inline-block;
+                                            text-shadow: 0 0 20px rgba(13, 110, 253, 0.3);
+                                        "></i>
+                                        <h5 style="
+                                            color: #212529;
+                                            margin-bottom: 0.5rem;
+                                            font-weight: 600;
+                                        ">Western Kenya Routes</h5>
+                                        <p class="text-muted" style="margin-bottom: 0.5rem;">
+                                            Serving cities like Kisumu, Eldoret, Kakamega
+                                        </p>
+                                        <small class="text-info" style="
+                                            font-style: italic;
+                                            background: rgba(13, 110, 253, 0.1);
+                                            padding: 0.25rem 0.5rem;
+                                            border-radius: 15px;
+                                        ">Nairobi to Western Kenya routes</small>
+                                        
+                                        <!-- Animated route lines -->
+                                        <div style="
+                                            position: absolute;
+                                            top: 0;
+                                            left: 0;
+                                            width: 100%;
+                                            height: 100%;
+                                            pointer-events: none;
+                                        ">
+                                            <div style="
+                                                position: absolute;
+                                                top: 30%;
+                                                left: 20%;
+                                                width: 60%;
+                                                height: 2px;
+                                                background: linear-gradient(90deg, transparent, #0d6efd, transparent);
+                                                animation: routeLine 3s infinite linear;
+                                            "></div>
+                                            <div style="
+                                                position: absolute;
+                                                top: 50%;
+                                                left: 10%;
+                                                width: 80%;
+                                                height: 2px;
+                                                background: linear-gradient(90deg, transparent, #00b4d8, transparent);
+                                                animation: routeLine 4s infinite linear;
+                                                animation-delay: 1s;
+                                            "></div>
+                                            <div style="
+                                                position: absolute;
+                                                top: 70%;
+                                                left: 15%;
+                                                width: 70%;
+                                                height: 2px;
+                                                background: linear-gradient(90deg, transparent, #20c997, transparent);
+                                                animation: routeLine 5s infinite linear;
+                                                animation-delay: 2s;
+                                            "></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Coastal Region Tab -->
+            <div class="tab-pane fade" id="coastal" role="tabpanel" aria-labelledby="coastal-tab">
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="card h-100 border-0" style="
+                            border-radius: 15px;
+                            overflow: hidden;
+                            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+                            transition: all 0.4s ease;
+                            transform: translateY(0);
+                        " onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 15px 35px rgba(0, 0, 0, 0.15)'" 
+                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 25px rgba(0, 0, 0, 0.1)'">
+                            
+                            <div class="card-header text-white" style="
+                                background: linear-gradient(135deg, #0d6efd 0%, #3d8bfd 100%);
+                                border: none;
+                                padding: 1rem 1.5rem;
+                            ">
+                                <h5 class="mb-0" style="font-weight: 600;">
+                                    <i class="bi bi-map me-2"></i>Coastal Region Routes
+                                </h5>
+                            </div>
+                            
+                            <div class="card-body" style="padding: 1.5rem;">
+                                <div class="table-responsive">
+                                    <table class="table table-hover" style="margin-bottom: 0;">
+                                        <thead class="table-light" style="
+                                            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+                                        ">
+                                            <tr>
+                                                <th style="
+                                                    border-top: none;
+                                                    font-weight: 600;
+                                                    color: #495057;
+                                                    padding: 1rem 0.75rem;
+                                                ">Route</th>
+                                              
+                                                <th style="
+                                                    border-top: none;
+                                                    font-weight: 600;
+                                                    color: #495057;
+                                                    padding: 1rem 0.75rem;
+                                                ">Est. Time</th>
+                                                
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for route in coastal_routes %}
+                                            <tr style="transition: all 0.3s ease;" 
+                                                onmouseover="this.style.backgroundColor='rgba(13, 110, 253, 0.05)'" 
+                                                onmouseout="this.style.backgroundColor='transparent'">
+                                                <td style="
+                                                    padding: 1rem 0.75rem;
+                                                    font-weight: 600;
+                                                    color: #212529;
+                                                "><strong>{{ route.origin }} to {{ route.destination }}</strong></td>
+                                                 <td style="padding: 1rem 0.75rem;">{{ route.estimated_time }}</td>
+                                               
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="4" class="text-center text-muted py-4" style="
+                                                    padding: 2rem;
+                                                    font-style: italic;
+                                                ">
+                                                    <i class="bi bi-info-circle me-2"></i>
+                                                    No coastal route information available
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6">
+                        <div class="card h-100 border-0" style="
+                            border-radius: 15px;
+                            overflow: hidden;
+                            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+                            transition: all 0.4s ease;
+                            transform: translateY(0);
+                        " onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 15px 35px rgba(0, 0, 0, 0.15)'" 
+                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 25px rgba(0, 0, 0, 0.1)'">
+                            
+                            <div class="card-header text-white" style="
+                                background: linear-gradient(135deg, #0d6efd 0%, #3d8bfd 100%);
+                                border: none;
+                                padding: 1rem 1.5rem;
+                            ">
+                                <h5 class="mb-0" style="font-weight: 600;">
+                                    <i class="bi bi-geo-alt me-2"></i>Coastal Region Map
+                                </h5>
+                            </div>
+                            
+                            <div class="card-body p-0">
+                                <div class="route-map d-flex align-items-center justify-content-center" style="
+                                    height: 400px;
+                                    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+                                    position: relative;
+                                    overflow: hidden;
+                                ">
+                                    <div class="text-center p-4" style="
+                                        animation: float 5s infinite ease-in-out;
+                                    ">
+                                        <i class="bi bi-map" style="
+                                            font-size: 3.5rem;
+                                            color: #0d6efd;
+                                            margin-bottom: 1rem;
+                                            display: inline-block;
+                                            text-shadow: 0 0 20px rgba(13, 110, 253, 0.3);
+                                        "></i>
+                                        <h5 style="
+                                            color: #212529;
+                                            margin-bottom: 0.5rem;
+                                            font-weight: 600;
+                                        ">Coastal Kenya Routes</h5>
+                                        <p class="text-muted" style="margin-bottom: 0.5rem;">
+                                            Serving cities like Mombasa, Malindi, Lamu
+                                        </p>
+                                        <small class="text-info" style="
+                                            font-style: italic;
+                                            background: rgba(13, 110, 253, 0.1);
+                                            padding: 0.25rem 0.5rem;
+                                            border-radius: 15px;
+                                        ">Nairobi to Coastal Kenya routes</small>
+                                        
+                                        <!-- Animated route lines -->
+                                        <div style="
+                                            position: absolute;
+                                            top: 0;
+                                            left: 0;
+                                            width: 100%;
+                                            height: 100%;
+                                            pointer-events: none;
+                                        ">
+                                            <div style="
+                                                position: absolute;
+                                                top: 40%;
+                                                left: 15%;
+                                                width: 70%;
+                                                height: 2px;
+                                                background: linear-gradient(90deg, transparent, #0d6efd, transparent);
+                                                animation: routeLine 3s infinite linear;
+                                            "></div>
+                                            <div style="
+                                                position: absolute;
+                                                top: 60%;
+                                                left: 20%;
+                                                width: 60%;
+                                                height: 2px;
+                                                background: linear-gradient(90deg, transparent, #00b4d8, transparent);
+                                                animation: routeLine 4s infinite linear;
+                                                animation-delay: 1s;
+                                            "></div>
+                                            <div style="
+                                                position: absolute;
+                                                top: 80%;
+                                                left: 10%;
+                                                width: 80%;
+                                                height: 2px;
+                                                background: linear-gradient(90deg, transparent, #20c997, transparent);
+                                                animation: routeLine 5s infinite linear;
+                                                animation-delay: 2s;
+                                            "></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        
+        @keyframes routeLine {
+            0% { opacity: 0; transform: translateX(-100%); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translateX(100%); }
+        }
+        
+        /* Animation for cards when they enter viewport */
+        .card {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .table-hover tbody tr {
+            transition: all 0.3s ease;
+        }
+        
+        /* Custom styling for the active tab */
+        .nav-pills .nav-link.active {
+            background: linear-gradient(135deg, #0d6efd 0%, #3d8bfd 100%);
+            color: white !important;
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+        }
+        
+        .nav-pills .nav-link:not(.active):hover {
+            background: rgba(13, 110, 253, 0.1);
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add intersection observer for animation on scroll
+            const cards = document.querySelectorAll('#routes .card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Animate each card with a delay
+            cards.forEach((card, index) => {
+                card.style.transitionDelay = `${index * 0.2}s`;
+                observer.observe(card);
+            });
+            
+            // Add active state to tabs on click
+            const tabButtons = document.querySelectorAll('#routeTabs .nav-link');
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</section>
+    <!-- Tracking Section -->
+<section id="tracking" style="
+    padding: 100px 0;
+    background: linear-gradient(135deg, #b2c8dd 0%, #e9ecef 100%);
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+">
+    <!-- Animated background elements -->
+    <div style="
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(13, 110, 253, 0.1) 0%, rgba(0, 180, 216, 0.1) 100%);
+        animation: float 15s infinite ease-in-out;
+    "></div>
+    
+    <div style="
+        position: absolute;
+        bottom: -30px;
+        left: -30px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(253, 126, 20, 0.1) 100%);
+        animation: float 12s infinite ease-in-out reverse;
+    "></div>
+    
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title" style="
+                font-size: 2.5rem;
+                font-weight: 700;
+                color: #0d6efd;
+                margin-bottom: 1rem;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            ">Track Your Order</h2>
+            <p style="
+                color: #6c757d;
+                font-size: 1.2rem;
+                margin-bottom: 0;
+            ">Real-time tracking for all your shipments</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="tracking-form" style="
+                    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+                    border-radius: 20px;
+                    padding: 3rem;
+                    box-shadow: 0 20px 40px rgba(13, 110, 253, 0.15), 
+                                0 10px 20px rgba(0, 0, 0, 0.05),
+                                inset 0 0 50px rgba(255, 255, 255, 0.5);
+                    position: relative;
+                    overflow: hidden;
+                    z-index: 2;
+                    animation: floatForm 6s infinite ease-in-out;
+                    transition: all 0.4s ease;
+                " onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 25px 50px rgba(13, 110, 253, 0.2), 0 15px 30px rgba(0, 0, 0, 0.1), inset 0 0 50px rgba(255, 255, 255, 0.5)'" 
+                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 20px 40px rgba(13, 110, 253, 0.15), 0 10px 20px rgba(0, 0, 0, 0.05), inset 0 0 50px rgba(255, 255, 255, 0.5)'">
+                    
+                    <!-- Decorative elements -->
+                    <div style="
+                        position: absolute;
+                        top: -20px;
+                        right: -20px;
+                        width: 100px;
+                        height: 100px;
+                        border-radius: 50%;
+                        background: linear-gradient(135deg, rgba(13, 110, 253, 0.1) 0%, transparent 70%);
+                    "></div>
+                    
+                    <div style="
+                        position: absolute;
+                        bottom: -30px;
+                        left: -30px;
+                        width: 120px;
+                        height: 120px;
+                        border-radius: 50%;
+                        background: linear-gradient(135deg, transparent 0%, rgba(255, 107, 107, 0.1) 100%);
+                    "></div>
+                    
+                    <div class="text-center mb-4">
+                        <i class="bi bi-geo-alt-fill display-4 mb-3" style="
+                            color: #0d6efd;
+                            text-shadow: 0 0 20px rgba(13, 110, 253, 0.4);
+                            display: inline-block;
+                            animation: pulseIcon 2s infinite ease-in-out;
+                        "></i>
+                        <h3 style="
+                            font-size: 1.8rem;
+                            font-weight: 600;
+                            color: #212529;
+                            margin-bottom: 0.5rem;
+                        ">Enter Tracking Number</h3>
+                        <p style="
+                            color: #6c757d;
+                            margin-bottom: 0;
+                        ">Stay updated with your package's journey</p>
+                    </div>
+                    
+                    <form method="post" action="{% url 'track_form' %}">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            <div class="input-group input-group-lg" style="
+                                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+                                border-radius: 12px;
+                                overflow: hidden;
+                                transition: all 0.3s ease;
+                            " onmouseover="this.style.boxShadow='0 8px 20px rgba(13, 110, 253, 0.15)'" 
+                            onmouseout="this.style.boxShadow='0 5px 15px rgba(0, 0, 0, 0.08)'">
+                                <span class="input-group-text" style="
+                                    background: linear-gradient(135deg, #0d6efd 0%, #3d8bfd 100%);
+                                    border: none;
+                                    padding: 0 20px;
+                                ">
+                                    <i class="bi bi-upc-scan" style="color: white; font-size: 1.2rem;"></i>
+                                </span>
+                                <input type="text" class="form-control form-control-lg" 
+                                       name="order_number" placeholder="Enter tracking number (e.g. TS123456789)" 
+                                       required style="
+                                    border: none;
+                                    padding: 15px 20px;
+                                    font-size: 1.1rem;
+                                    background: #fff;
+                                    transition: all 0.3s ease;
+                                " onfocus="this.style.background='#f8f9fa'; this.parentElement.style.boxShadow='0 8px 20px rgba(13, 110, 253, 0.2)'"
+                                onblur="this.style.background='#fff'; this.parentElement.style.boxShadow='0 5px 15px rgba(0, 0, 0, 0.08)'">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-lg w-100 py-3" style="
+                            background: linear-gradient(135deg, #0d6efd 0%, #00b4d8 100%);
+                            color: white;
+                            border: none;
+                            border-radius: 12px;
+                            font-weight: 600;
+                            font-size: 1.1rem;
+                            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.4);
+                            transition: all 0.3s ease;
+                            position: relative;
+                            overflow: hidden;
+                        " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(13, 110, 253, 0.6)'" 
+                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(13, 110, 253, 0.4)'">
+                            <i class="bi bi-search me-2"></i>Track Package
+                            <span style="
+                                position: absolute;
+                                top: -50%;
+                                left: -50%;
+                                width: 200%;
+                                height: 200%;
+                                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+                                transform: rotate(45deg);
+                                transition: all 0.5s ease;
+                                opacity: 0;
+                            "></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        @keyframes floatForm {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        
+        @keyframes pulseIcon {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        
+        /* Button shine effect on hover */
+        button:hover span {
+            animation: shine 1s ease;
+            opacity: 1;
+        }
+        
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+    </style>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add floating particles to the background
+            const trackingSection = document.getElementById('tracking');
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 10 + 5 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = i % 2 === 0 ? 'rgba(13, 110, 253, 0.1)' : 'rgba(255, 107, 107, 0.1)';
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animation = `floatParticle ${Math.random() * 10 + 5}s ease-in-out infinite`;
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.zIndex = '1';
+                trackingSection.appendChild(particle);
+            }
+            
+            // Add styles for particles
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes floatParticle {
+                    0% { transform: translateY(0) rotate(0deg); }
+                    50% { transform: translateY(-20px) rotate(180deg); }
+                    100% { transform: translateY(0) rotate(360deg); }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</section>
+
+<section class="tracking-section" style="
+    background: linear-gradient(135deg, #727b8a 0%, #394a4e 50%, #6e4f4f 100%);
+    padding: 100px 0;
+    color: white;
+    position: relative;
+    overflow: hidden;
+border-radius: 20px;
+padding: 20 px;
+">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <h2 class="section-title text-white text-lg-start" style="
+                    font-size: 2.5rem;
+                    font-weight: 700;
+                    margin-bottom: 1.5rem;
+                    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+                ">Real-Time Package Tracking</h2>
+                <p class="lead mb-4" style="font-size: 1.25rem; opacity: 0.9;">
+                    Watch your package journey from pickup to delivery with our advanced tracking system.
+                </p>
+                <ul class="list-unstyled">
+                    <li class="mb-3" style="font-size: 1.1rem;">
+                        <i class="bi bi-check-circle-fill me-2" style="color: #ff6b6b;"></i> Live location updates
+                    </li>
+                    <li class="mb-3" style="font-size: 1.1rem;">
+                        <i class="bi bi-check-circle-fill me-2" style="color: #ff6b6b;"></i> Estimated time of arrival
+                    </li>
+                    <li class="mb-3" style="font-size: 1.1rem;">
+                        <i class="bi bi-check-circle-fill me-2" style="color: #ff6b6b;"></i> Delivery confirmation
+                    </li>
+                    <li class="mb-3" style="font-size: 1.1rem;">
+                        <i class="bi bi-check-circle-fill me-2" style="color: #ff6b6b;"></i> Route optimization
+                    </li>
+                </ul>
+               
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="tracking-animation" style="
+                    position: relative;
+                    height: 300px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                ">
+                    <div class="animation-container" style="
+                        position: relative;
+                        width: 100%;
+                        height: 100px;
+                    ">
+                        <div class="route-line" style="
+                            position: absolute;
+                            top: 50%;
+                            left: 0;
+                            width: 100%;
+                            height: 4px;
+                            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+                            transform: translateY(-50%);
+                        "></div>
+                        
+                        <div class="location-marker start" style="
+                            position: absolute;
+                            left: 10%;
+                            top: 50%;
+                            transform: translate(-50%, -50%);
+                            width: 50px;
+                            height: 50px;
+                            background: #0d6efd;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            box-shadow: 0 0 20px rgba(13, 110, 253, 0.7);
+                            animation: pulse 2s infinite;
+                        ">
+                            <i class="bi bi-geo-alt" style="color: white; font-size: 1.5rem;"></i>
+                        </div>
+                        
+                        <div class="location-marker mid" style="
+                            position: absolute;
+                            left: 50%;
+                            top: 50%;
+                            transform: translate(-50%, -50%);
+                            width: 40px;
+                            height: 40px;
+                            background: #00b4d8;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            box-shadow: 0 0 20px rgba(0, 180, 216, 0.7);
+                            animation: pulse 2s infinite;
+                            animation-delay: 0.5s;
+                        ">
+                            <i class="bi bi-geo" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        
+                        <div class="location-marker end" style="
+                            position: absolute;
+                            left: 90%;
+                            top: 50%;
+                            transform: translate(-50%, -50%);
+                            width: 60px;
+                            height: 60px;
+                            background: #ff6b6b;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            box-shadow: 0 0 25px rgba(255, 107, 107, 0.8);
+                            animation: pulse 2s infinite;
+                            animation-delay: 1s;
+                        ">
+                            <i class="bi bi-geo-fill" style="color: white; font-size: 1.8rem;"></i>
+                        </div>
+                        
+                        <div class="package" style="
+                            position: absolute;
+                            left: 10%;
+                            top: 50%;
+                            transform: translate(-50%, -50%);
+                            width: 40px;
+                            height: 40px;
+                            background: white;
+                            border-radius: 8px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                            animation: movePackage 5s infinite ease-in-out;
+                        ">
+                            <i class="bi bi-box-seam" style="color: #0d6efd; font-size: 1.5rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        @keyframes movePackage {
+            0% { left: 10%; }
+            30% { left: 50%; }
+            70% { left: 50%; }
+            100% { left: 90%; }
+        }
+        
+        .package i {
+            animation: bounce 0.5s infinite alternate;
+        }
+        
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add floating particles to the background
+            const trackingSection = document.querySelector('.tracking-section');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 8 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = 'rgba(255, 255, 255, 0.5)';
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animation = `floatParticle ${Math.random() * 10 + 5}s ease-in-out infinite`;
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                trackingSection.appendChild(particle);
+            }
+            
+            // Add styles for particles
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes floatParticle {
+                    0% { transform: translateY(0) rotate(0deg); }
+                    50% { transform: translateY(-20px) rotate(180deg); }
+                    100% { transform: translateY(0) rotate(360deg); }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</section>
+
+
+
+    <!-- Stats Section -->
+   <section class="py-4 bg-dark text-white" style="
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+     background: linear-gradient(135deg, #36383a 0%, #394a4e 50%, #6e4f4f 100%);
+">
+    <!-- Animated background elements -->
+    <div style="
+        position: absolute;
+        top: 10%;
+        left: 5%;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(62, 79, 104, 0.15) 0%, transparent 70%);
+        animation: float 15s infinite ease-in-out;
+    "></div>
+    
+    <div style="
+        position: absolute;
+        bottom: 15%;
+        right: 10%;
+        width: 150px;
+        height: 100px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 107, 107, 0.1) 0%, transparent 70%);
+        animation: float 18s infinite ease-in-out reverse;
+    "></div>
+    
+    <div class="stats-container" style="
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 30px 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        width: 100%;
+        max-width: 1000px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    ">
+        <h2 class="section-title" style="
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-size: 1.8rem;
+        ">Our Achievements
+            <span style="
+                content: '';
+                display: block;
+                width: 60px;
+                height: 3px;
+                background: linear-gradient(90deg, #0d6efd, #00b4d8);
+                border-radius: 2px;
+                margin: 10px auto 0;
+            "></span>
+        </h2>
+        
+        <div class="row text-center">
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-item" style="
+                    padding: 20px 15px;
+                    border-radius: 15px;
+                    text-align: center;
+                    transition: all 0.3s ease;
+                    background: rgba(255, 255, 255, 0.05);
+                    backdrop-filter: blur(5px);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    position: relative;
+                    overflow: hidden;
+                    z-index: 1;
+                    height: 100%;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+                    cursor: pointer;
+                " onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 20px rgba(0, 0, 0, 0.25)'; this.style.background='linear-gradient(135deg, rgba(13, 110, 253, 0.2), rgba(0, 180, 216, 0.2))'" 
+                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(0, 0, 0, 0.15)'; this.style.background='rgba(255, 255, 255, 0.05)'">
+                    <div class="glow-effect" style="position: relative;">
+                        <i class="fas fa-truck" style="
+                            font-size: 2.2rem;
+                            margin-bottom: 15px;
+                            display: inline-block;
+                            transition: all 0.3s ease;
+                            color: #4e54c8;
+                        "></i>
+                    </div>
+                    <h3 class="fw-bold" style="
+                        font-size: 1.8rem;
+                        font-weight: 800;
+                        margin-bottom: 8px;
+                        background: linear-gradient(90deg, #fff, #e0e0e0);
+                        -webkit-background-clip: text;
+                        -webkit-text-fill-color: transparent;
+                        transition: all 0.3s ease;
+                    ">500+</h3>
+                    <p style="
+                        color: rgba(255, 255, 255, 0.9);
+                        font-size: 0.9rem;
+                        margin: 0;
+                        transition: all 0.3s ease;
+                    ">Successful Deliveries</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-item" style="
+                    padding: 20px 15px;
+                    border-radius: 15px;
+                    text-align: center;
+                    transition: all 0.3s ease;
+                    background: rgba(255, 255, 255, 0.05);
+                    backdrop-filter: blur(5px);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    position: relative;
+                    overflow: hidden;
+                    z-index: 1;
+                    height: 100%;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+                    cursor: pointer;
+                " onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 20px rgba(0, 0, 0, 0.25)'; this.style.background='linear-gradient(135deg, rgba(13, 110, 253, 0.2), rgba(0, 180, 216, 0.2))'" 
+                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(0, 0, 0, 0.15)'; this.style.background='rgba(255, 255, 255, 0.05)'">
+                    <div class="glow-effect" style="position: relative;">
+                        <i class="fas fa-route" style="
+                            font-size: 2.2rem;
+                            margin-bottom: 15px;
+                            display: inline-block;
+                            transition: all 0.3s ease;
+                            color: #ff7e5f;
+                        "></i>
+                    </div>
+                    <h3 class="fw-bold" style="
+                        font-size: 1.8rem;
+                        font-weight: 800;
+                        margin-bottom: 8px;
+                        background: linear-gradient(90deg, #fff, #e0e0e0);
+                        -webkit-background-clip: text;
+                        -webkit-text-fill-color: transparent;
+                        transition: all 0.3s ease;
+                    ">25+</h3>
+                    <p style="
+                        color: rgba(255, 255, 255, 0.9);
+                        font-size: 0.9rem;
+                        margin: 0;
+                        transition: all 0.3s ease;
+                    ">Routes Covered</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-item" style="
+                    padding: 20px 15px;
+                    border-radius: 15px;
+                    text-align: center;
+                    transition: all 0.3s ease;
+                    background: rgba(255, 255, 255, 0.05);
+                    backdrop-filter: blur(5px);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    position: relative;
+                    overflow: hidden;
+                    z-index: 1;
+                    height: 100%;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+                    cursor: pointer;
+                " onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 20px rgba(0, 0, 0, 0.25)'; this.style.background='linear-gradient(135deg, rgba(13, 110, 253, 0.2), rgba(0, 180, 216, 0.2))'" 
+                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(0, 0, 0, 0.15)'; this.style.background='rgba(255, 255, 255, 0.05)'">
+                    <div class="glow-effect" style="position: relative;">
+                        <i class="fas fa-users" style="
+                            font-size: 2.2rem;
+                            margin-bottom: 15px;
+                            display: inline-block;
+                            transition: all 0.3s ease;
+                            color: #20c997;
+                        "></i>
+                    </div>
+                    <h3 class="fw-bold" style="
+                        font-size: 1.8rem;
+                        font-weight: 800;
+                        margin-bottom: 8px;
+                        background: linear-gradient(90deg, #fff, #e0e0e0);
+                        -webkit-background-clip: text;
+                        -webkit-text-fill-color: transparent;
+                        transition: all 0.3s ease;
+                    ">200+</h3>
+                    <p style="
+                        color: rgba(255, 255, 255, 0.9);
+                        font-size: 0.9rem;
+                        margin: 0;
+                        transition: all 0.3s ease;
+                    ">Happy Clients</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-item" style="
+                    padding: 20px 15px;
+                    border-radius: 15px;
+                    text-align: center;
+                    transition: all 0.3s ease;
+                    background: rgba(255, 255, 255, 0.05);
+                    backdrop-filter: blur(5px);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    position: relative;
+                    overflow: hidden;
+                    z-index: 1;
+                    height: 100%;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+                    cursor: pointer;
+                " onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 20px rgba(0, 0, 0, 0.25)'; this.style.background='linear-gradient(135deg, rgba(13, 110, 253, 0.2), rgba(0, 180, 216, 0.2))'" 
+                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(0, 0, 0, 0.15)'; this.style.background='rgba(255, 255, 255, 0.05)'">
+                    <div class="glow-effect" style="position: relative;">
+                        <i class="fas fa-award" style="
+                            font-size: 2.2rem;
+                            margin-bottom: 15px;
+                            display: inline-block;
+                            transition: all 0.3s ease;
+                            color: #feb47b;
+                        "></i>
+                    </div>
+                    <h3 class="fw-bold" style="
+                        font-size: 1.8rem;
+                        font-weight: 800;
+                        margin-bottom: 8px;
+                        background: linear-gradient(90deg, #fff, #e0e0e0);
+                        -webkit-background-clip: text;
+                        -webkit-text-fill-color: transparent;
+                        transition: all 0.3s ease;
+                    ">98%</h3>
+                    <p style="
+                        color: rgba(255, 255, 255, 0.9);
+                        font-size: 0.9rem;
+                        margin: 0;
+                        transition: all 0.3s ease;
+                    ">On-Time Delivery</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        
+        .stat-item:hover i {
+            transform: scale(1.1) rotate(3deg);
+        }
+        
+        .stat-item:hover h3 {
+            transform: scale(1.05);
+        }
+        
+        .stat-item:hover p {
+            color: white;
+            transform: translateY(3px);
+        }
+        
+        /* Pulse animation for stats */
+        .stat-item {
+            animation: statPulse 4s infinite ease-in-out;
+        }
+        
+        .stat-item:nth-child(1) { animation-delay: 0s; }
+        .stat-item:nth-child(2) { animation-delay: 0.5s; }
+        .stat-item:nth-child(3) { animation-delay: 1s; }
+        .stat-item:nth-child(4) { animation-delay: 1.5s; }
+        
+        @keyframes statPulse {
+            0% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-3px) scale(1.01); }
+            100% { transform: translateY(0) scale(1); }
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add intersection observer for animation on scroll
+            const statItems = document.querySelectorAll('.stat-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            statItems.forEach(item => {
+                item.style.opacity = 0;
+                item.style.transition = 'opacity 0.6s ease';
+                observer.observe(item);
+            });
+        });
+    </script>
+</section>
+    <script>
+        // Add intersection observer for animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const statItems = document.querySelectorAll('.stat-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            statItems.forEach(item => {
+                item.style.opacity = 0;
+                item.style.transition = 'opacity 0.8s ease';
+                observer.observe(item);
+            });
+        });
+    </script>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('navbar-scrolled');
+        } else {
+            navbar.classList.remove('navbar-scrolled');
+        }
+    });
+
+    // Animation on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // Observe all elements that should animate on scroll
+    document.querySelectorAll('.service-card, .stat-item, .card, .tracking-form').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Form validation
+    const trackingForm = document.querySelector('form');
+    if (trackingForm) {
+        trackingForm.addEventListener('submit', function(e) {
+            const input = this.querySelector('input[name="order_number"]');
+            if (!input.value.trim()) {
+                e.preventDefault();
+                input.focus();
+                // Add bootstrap validation styling
+                input.classList.add('is-invalid');
+                
+                // Add error message if not exists
+                if (!input.nextElementSibling || !input.nextElementSibling.classList.contains('invalid-feedback')) {
+                    const errorDiv = document.createElement('div');
+                    errorDiv.classList.add('invalid-feedback');
+                    errorDiv.textContent = 'Please enter a tracking number';
+                    input.parentNode.appendChild(errorDiv);
+                }
+            }
+        });
+    }
+</script>
+{% endblock %}

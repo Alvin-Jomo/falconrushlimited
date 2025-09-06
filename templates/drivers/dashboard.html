@@ -1,0 +1,150 @@
+<!-- templates/drivers/dashboard.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Display messages -->
+    {% if messages %}
+    <div class="mb-4">
+        {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    <h2>Driver Dashboard</h2>
+    
+    <!-- Location Update Form -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Update Your Location</h5>
+        </div>
+        <div class="card-body">
+            <form method="post" action="{% url 'update_location' %}">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="locationInput" class="form-label">Enter Your Current Location</label>
+                    <input type="text" class="form-control" id="locationInput" name="location" 
+                           value="{{ driver.current_location|default:'' }}" 
+                           placeholder="e.g., Near Nairobi West Mall, Along Mombasa Road" required>
+                    <div class="form-text">Describe your current location (landmark, road, area, etc.)</div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Quick Select Common Locations:</label>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for location in common_locations %}
+                        <button type="button" class="btn btn-outline-secondary btn-sm location-suggestion" 
+                                data-location="{{ location }}">
+                            {{ location }}
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Update Location</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Active Assignments -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Active Deliveries</h5>
+        </div>
+        <div class="card-body">
+            {% if assignments %}
+            <div class="list-group">
+                {% for assignment in assignments %}
+                <div class="list-group-item">
+                    <h6>Order #{{ assignment.order.order_number }}</h6>
+                    <p><strong>From:</strong> {{ assignment.order.pickup_address }}</p>
+                    <p><strong>To:</strong> {{ assignment.order.delivery_address }}</p>
+                    <p><strong>Status:</strong> {{ assignment.order.get_status_display }}</p>
+                    
+                    <!-- Status Update Form -->
+                    <form method="post" action="{% url 'update_order_status' assignment.order.id %}" class="mt-2">
+                        {% csrf_token %}
+                        <div class="mb-2">
+                            <label class="form-label">Update Status:</label>
+                            <select name="status" class="form-select form-select-sm">
+                                <option value="picked_up" {% if assignment.order.status == 'picked_up' %}selected{% endif %}>Picked Up</option>
+                                <option value="in_transit" {% if assignment.order.status == 'in_transit' %}selected{% endif %}>In Transit</option>
+                                <option value="out_for_delivery" {% if assignment.order.status == 'out_for_delivery' %}selected{% endif %}>Out for Delivery</option>
+                                <option value="delivered" {% if assignment.order.status == 'delivered' %}selected{% endif %}>Delivered</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-sm btn-outline-primary">Update Status</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-muted">No active assignments.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Available Orders for Acceptance -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Available Orders (Accept Delivery)</h5>
+        </div>
+        <div class="card-body">
+            {% if available_orders %}
+            <div class="list-group">
+                {% for order in available_orders %}
+                <div class="list-group-item">
+                    <h6>Order #{{ order.order_number }}</h6>
+                    <p><strong>From:</strong> {{ order.pickup_address }}</p>
+                    <p><strong>To:</strong> {{ order.delivery_address }}</p>
+                    <p><strong>Package:</strong> {{ order.package_description }} ({{ order.package_weight }} kg)</p>
+                    
+                    <form method="post" action="{% url 'accept_order' order.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success btn-sm">Accept Delivery</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-muted">No available orders at the moment.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Completed Assignments -->
+    <div class="card">
+        <div class="card-header">
+            <h5>Recently Completed Deliveries</h5>
+        </div>
+        <div class="card-body">
+            {% if completed_assignments %}
+            <div class="list-group">
+                {% for assignment in completed_assignments %}
+                <div class="list-group-item">
+                    <h6>Order #{{ assignment.order.order_number }}</h6>
+                    <p><strong>Completed:</strong> {{ assignment.completed_at|date:"M d, Y H:i" }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-muted">No completed deliveries yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+    // Quick location selection
+    document.querySelectorAll('.location-suggestion').forEach(button => {
+        button.addEventListener('click', function() {
+            document.getElementById('locationInput').value = this.dataset.location;
+        });
+    });
+</script>
+{% endblock %}

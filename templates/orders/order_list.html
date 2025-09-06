@@ -1,0 +1,103 @@
+<!-- templates/orders/order_list.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>My Orders</h2>
+        <a href="{% url 'create_order' %}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Create New Order
+        </a>
+    </div>
+
+    {% if orders %}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Order #</th>
+                    <th>Description</th>
+                    <th>Weight</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>
+                        <strong>{{ order.order_number }}</strong>
+                        {% if order.route %}
+                        <br><small class="text-muted">{{ order.route.origin }} to {{ order.route.destination }}</small>
+                        {% endif %}
+                    </td>
+                    <td>{{ order.package_description|truncatewords:10 }}</td>
+                    <td>{{ order.package_weight }} kg</td>
+                    <td>
+                        <span class="badge bg-{% if order.status == 'delivered' %}success
+                        {% elif order.status == 'cancelled' %}danger
+                        {% elif order.status == 'pending' %}warning
+                        {% else %}primary{% endif %}">
+                            {{ order.get_status_display }}
+                        </span>
+                    </td>
+                    <td>{{ order.created_at|date:"M d, Y" }}</td>
+                    <td>
+                        <div class="btn-group btn-group-sm">
+                            <a href="{% url 'order_detail' order.id %}" class="btn btn-outline-primary" title="View Details">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a href="{% url 'track_order' order.order_number %}" class="btn btn-outline-info" title="Track Order">
+                                <i class="bi bi-geo-alt"></i>
+                            </a>
+                            {% if order.status == 'pending' %}
+                            <a href="{% url 'order_detail' order.id %}" class="btn btn-outline-warning" title="Edit Order">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ order.id }}" title="Delete Order">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                            {% endif %}
+                        </div>
+
+                        <!-- Delete Confirmation Modal -->
+                        {% if order.status == 'pending' %}
+                        <div class="modal fade" id="deleteModal{{ order.id }}" tabindex="-1">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Confirm Delete</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p>Are you sure you want to delete order <strong>#{{ order.order_number }}</strong>?</p>
+                                        <p class="text-muted">This action cannot be undone.</p>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                        <form method="post" action="{% url 'delete_order' order.id %}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-danger">Delete Order</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-box-seam display-1 text-muted"></i>
+        <h3 class="text-muted mt-3">No orders yet</h3>
+        <p class="text-muted">Create your first order to get started.</p>
+        <a href="{% url 'create_order' %}" class="btn btn-primary btn-lg">Create Your First Order</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

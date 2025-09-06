@@ -1,0 +1,32 @@
+<!-- tracking/templates/tracking/track_form.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Track Your Order</h3>
+                </div>
+                <div class="card-body">
+                    {% if error %}
+                    <div class="alert alert-danger">
+                        {{ error }}
+                    </div>
+                    {% endif %}
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="order_number" class="form-label">Enter Tracking Number</label>
+                            <input type="text" class="form-control form-control-lg" id="order_number" name="order_number" placeholder="e.g. TS123456789" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Track Package</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

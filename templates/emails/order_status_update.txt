@@ -1,0 +1,19 @@
+<!-- templates/emails/order_status_update.txt -->
+Order Status Update
+
+Hello {{ order.customer.username }},
+
+The status of your order #{{ order.order_number }} has been updated to: {{ status_display }}
+
+Order Details:
+- Pickup Address: {{ order.pickup_address }}
+- Delivery Address: {{ order.delivery_address }}
+- Package Description: {{ order.package_description }}
+- Package Weight: {{ order.package_weight }} kg
+
+You can track your order at any time using this link:
+http://{{ site.domain }}{% url 'track_order' order.order_number %}
+
+Thank you for using our services!
+
+The Transport Management Team

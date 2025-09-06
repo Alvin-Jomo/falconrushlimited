@@ -1,0 +1,41 @@
+<!-- templates/emails/order_status_update.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Order Status Update</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background-color: #f8f9fa; padding: 20px; text-align: center; }
+        .content { padding: 20px; }
+        .footer { background-color: #f8f9fa; padding: 20px; text-align: center; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Order Status Update</h2>
+        </div>
+        <div class="content">
+            <p>Hello {{ order.customer.username }},</p>
+            <p>The status of your order <strong>#{{ order.order_number }}</strong> has been updated to: <strong>{{ status_display }}</strong></p>
+            
+            <h3>Order Details:</h3>
+            <ul>
+                <li><strong>Pickup Address:</strong> {{ order.pickup_address }}</li>
+                <li><strong>Delivery Address:</strong> {{ order.delivery_address }}</li>
+                <li><strong>Package Description:</strong> {{ order.package_description }}</li>
+                <li><strong>Package Weight:</strong> {{ order.package_weight }} kg</li>
+            </ul>
+            
+            <p>You can track your order at any time using this link:<br>
+            <a href="http://{{ site.domain }}{% url 'track_order' order.order_number %}">Track Order #{{ order.order_number }}</a></p>
+        </div>
+        <div class="footer">
+            <p>Thank you for using our services!</p>
+            <p><strong>The Transport Management Team</strong></p>
+        </div>
+    </div>
+</body>
+</html>
